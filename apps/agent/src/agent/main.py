@@ -14,18 +14,20 @@ tool-specific guidance belongs in the tool's description, or in a capability's
 
 import mistralai.agents as agents
 from env.agents import env as agent_env
+from mistralai.agents.pattern.tool import web_fetch, web_search
 from mistralai_capabilities.agents.assembly import assemble
 
 import agent as package
 
-# For a shell or Python, replace the files-only sandbox before spreading the fields (`environment=` beside
-# `**assemble(package)` is a duplicate keyword):
-#   fields = assemble(package)
-#   fields["environment"] = agents.MistralSandbox(access="full")
-#   agent = agents.Agent(..., **fields)
+fields = assemble(package)
+fields["tools"] = [*(fields.get("tools") or []), web_search, web_fetch]
 agent = agents.Agent(
     model=agent_env.agent_model,
     name=agent_env.agent_name,
-    description="Answers with the tools, connectors and skills of the app's installed capabilities.",
-    **assemble(package),
+    description="Researches verified business leads and writes personalized website-offer emails.",
+    secrets={
+        "TAVILY_API_KEY": agents.MistralSecret(worker_env=True),
+        "AGENTS_SDK_WEB_FETCH_EGRESS_PROXY_URL": agents.MistralSecret(worker_env=True),
+    },
+    **fields,
 )

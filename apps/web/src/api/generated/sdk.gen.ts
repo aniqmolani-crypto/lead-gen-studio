@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { GetLeadData, GetLeadErrors, GetLeadResponses, HealthData, HealthResponses, ListLeadsData, ListLeadsErrors, ListLeadsResponses, StartGmailDraftsData, StartGmailDraftsErrors, StartGmailDraftsResponses, StartLeadResearchData, StartLeadResearchErrors, StartLeadResearchResponses, SuppressLeadData, SuppressLeadErrors, SuppressLeadResponses, UpdateLeadData, UpdateLeadErrors, UpdateLeadResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -25,3 +25,61 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * service answers. ``degraded`` when one does not; the response is 200 either way.
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/api/health', ...options });
+
+/**
+ * List Leads
+ */
+export const listLeads = <ThrowOnError extends boolean = false>(options?: Options<ListLeadsData, ThrowOnError>): RequestResult<ListLeadsResponses, ListLeadsErrors, ThrowOnError> => (options?.client ?? client).get<ListLeadsResponses, ListLeadsErrors, ThrowOnError>({ url: '/api/v1/leads', ...options });
+
+/**
+ * Suppress Lead
+ */
+export const suppressLead = <ThrowOnError extends boolean = false>(options: Options<SuppressLeadData, ThrowOnError>): RequestResult<SuppressLeadResponses, SuppressLeadErrors, ThrowOnError> => (options.client ?? client).post<SuppressLeadResponses, SuppressLeadErrors, ThrowOnError>({
+    url: '/api/v1/leads/suppress',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Lead
+ */
+export const getLead = <ThrowOnError extends boolean = false>(options: Options<GetLeadData, ThrowOnError>): RequestResult<GetLeadResponses, GetLeadErrors, ThrowOnError> => (options.client ?? client).get<GetLeadResponses, GetLeadErrors, ThrowOnError>({ url: '/api/v1/leads/{lead_id}', ...options });
+
+/**
+ * Update Lead
+ */
+export const updateLead = <ThrowOnError extends boolean = false>(options: Options<UpdateLeadData, ThrowOnError>): RequestResult<UpdateLeadResponses, UpdateLeadErrors, ThrowOnError> => (options.client ?? client).patch<UpdateLeadResponses, UpdateLeadErrors, ThrowOnError>({
+    url: '/api/v1/leads/{lead_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Start Gmail Drafts
+ */
+export const startGmailDrafts = <ThrowOnError extends boolean = false>(options: Options<StartGmailDraftsData, ThrowOnError>): RequestResult<StartGmailDraftsResponses, StartGmailDraftsErrors, ThrowOnError> => (options.client ?? client).post<StartGmailDraftsResponses, StartGmailDraftsErrors, ThrowOnError>({
+    url: '/api/v1/workflows/gmail-drafts',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Start Lead Research
+ */
+export const startLeadResearch = <ThrowOnError extends boolean = false>(options: Options<StartLeadResearchData, ThrowOnError>): RequestResult<StartLeadResearchResponses, StartLeadResearchErrors, ThrowOnError> => (options.client ?? client).post<StartLeadResearchResponses, StartLeadResearchErrors, ThrowOnError>({
+    url: '/api/v1/workflows/research',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
