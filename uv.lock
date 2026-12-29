@@ -31,6 +31,7 @@ members = [
     "cli",
     "db",
     "env",
+    "leads",
     "utils",
     "workflows-app",
 ]
@@ -47,6 +48,7 @@ version = "0.1.0"
 source = { editable = "apps/agent" }
 dependencies = [
     { name = "env" },
+    { name = "leads" },
     { name = "mistralai" },
     { name = "mistralai-agents", extra = ["bashkit"] },
     { name = "pydantic" },
@@ -62,6 +64,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "env", editable = "packages/py/env" },
+    { name = "leads", editable = "packages/py/leads" },
     { name = "mistralai", specifier = ">=3.6.0" },
     { name = "mistralai-agents", extras = ["bashkit"], specifier = "==1.2.1" },
     { name = "pydantic", specifier = ">=2.14.1" },
@@ -136,6 +139,7 @@ dependencies = [
     { name = "db" },
     { name = "env" },
     { name = "fastapi", extra = ["standard-no-fastapi-cloud-cli"] },
+    { name = "leads" },
     { name = "mistralai" },
     { name = "opentelemetry-instrumentation-httpx" },
     { name = "pydantic" },
@@ -154,6 +158,7 @@ requires-dist = [
     { name = "db", editable = "packages/py/db" },
     { name = "env", editable = "packages/py/env" },
     { name = "fastapi", extras = ["standard-no-fastapi-cloud-cli"], specifier = ">=0.143.0" },
+    { name = "leads", editable = "packages/py/leads" },
     { name = "mistralai", specifier = ">=3.6.0" },
     { name = "opentelemetry-instrumentation-httpx", specifier = ">=0.66b2" },
     { name = "pydantic", specifier = ">=2.14.1" },
@@ -579,6 +584,7 @@ dependencies = [
     { name = "alembic" },
     { name = "asyncpg" },
     { name = "env" },
+    { name = "leads" },
     { name = "opentelemetry-api" },
     { name = "pgvector" },
     { name = "sqlalchemy", extra = ["asyncio"] },
@@ -591,6 +597,7 @@ requires-dist = [
     { name = "alembic", specifier = ">=1.20" },
     { name = "asyncpg", specifier = ">=0.32" },
     { name = "env", editable = "packages/py/env" },
+    { name = "leads", editable = "packages/py/leads" },
     { name = "opentelemetry-api", specifier = ">=1.45.2" },
     { name = "pgvector", specifier = ">=0.5.1" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.1.4" },
@@ -1033,6 +1040,17 @@ sdist = { url = "https://files.pythonhosted.org/packages/19/74/a633ee74eb36c44aa
 wheels = [
     { url = "https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl", hash = "sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe", size = 18437, upload-time = "2025-09-08T01:34:57.871Z" },
 ]
+
+[[package]]
+name = "leads"
+version = "0.1.0"
+source = { editable = "packages/py/leads" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pydantic", specifier = ">=2.14.1" }]
 
 [[package]]
 name = "libcst"
@@ -2682,7 +2700,10 @@ name = "workflows-app"
 version = "0.1.0"
 source = { editable = "apps/worker" }
 dependencies = [
+    { name = "agent" },
+    { name = "db" },
     { name = "env" },
+    { name = "leads" },
     { name = "mistralai" },
     { name = "mistralai-workflows", extra = ["mistralai"] },
     { name = "pydantic" },
@@ -2699,7 +2720,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "agent", editable = "apps/agent" },
+    { name = "db", editable = "packages/py/db" },
     { name = "env", editable = "packages/py/env" },
+    { name = "leads", editable = "packages/py/leads" },
     { name = "mistralai", specifier = ">=3.6.0" },
     { name = "mistralai-workflows", extras = ["mistralai"], specifier = ">=4.0.2,<5.0.0" },
     { name = "pydantic", specifier = ">=2.14.1" },

@@ -19,6 +19,43 @@ export type DependencyStatus = {
 };
 
 /**
+ * DraftInput
+ */
+export type DraftInput = {
+    /**
+     * Company Name
+     */
+    company_name: string;
+    /**
+     * Contact Info
+     */
+    contact_info: string;
+    /**
+     * Lead Ids
+     */
+    lead_ids: Array<string>;
+    /**
+     * Sender Name
+     */
+    sender_name: string;
+};
+
+/**
+ * EmailStatus
+ */
+export type EmailStatus = 'pending' | 'draft_created' | 'sent' | 'failed' | 'skipped';
+
+/**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
+};
+
+/**
  * HealthResponse
  */
 export type HealthResponse = {
@@ -38,6 +75,205 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * LeadListResponse
+ */
+export type LeadListResponse = {
+    /**
+     * Items
+     */
+    items: Array<LeadRead>;
+    /**
+     * Total
+     */
+    total: number;
+};
+
+/**
+ * LeadRead
+ */
+export type LeadRead = {
+    /**
+     * Address
+     */
+    address?: string | null;
+    /**
+     * Business Name
+     */
+    business_name: string;
+    /**
+     * Category
+     */
+    category?: string | null;
+    /**
+     * City
+     */
+    city?: string | null;
+    /**
+     * Country
+     */
+    country?: string | null;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Email
+     */
+    email?: string | null;
+    /**
+     * Email Sent Date
+     */
+    email_sent_date?: string | null;
+    email_status: EmailStatus;
+    /**
+     * Email Subject
+     */
+    email_subject?: string | null;
+    /**
+     * Facebook Url
+     */
+    facebook_url?: string | null;
+    /**
+     * Follow Up Date
+     */
+    follow_up_date?: string | null;
+    /**
+     * Gmail Draft Id
+     */
+    gmail_draft_id?: string | null;
+    /**
+     * Google Maps Url
+     */
+    google_maps_url?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Instagram Url
+     */
+    instagram_url?: string | null;
+    lead_score: LeadScore;
+    /**
+     * Phone
+     */
+    phone?: string | null;
+    /**
+     * Research Source
+     */
+    research_source?: string | null;
+    response_status: ResponseStatus;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    website_status: WebsiteStatus;
+};
+
+/**
+ * LeadScore
+ */
+export type LeadScore = 'high' | 'medium' | 'low';
+
+/**
+ * LeadUpdate
+ */
+export type LeadUpdate = {
+    /**
+     * Email Sent Date
+     */
+    email_sent_date?: string | null;
+    email_status?: EmailStatus | null;
+    /**
+     * Follow Up Date
+     */
+    follow_up_date?: string | null;
+    lead_score?: LeadScore | null;
+    response_status?: ResponseStatus | null;
+    website_status?: WebsiteStatus | null;
+};
+
+/**
+ * ResearchInput
+ */
+export type ResearchInput = {
+    /**
+     * Batch Size
+     */
+    batch_size?: number;
+    /**
+     * Countries
+     */
+    countries?: Array<string>;
+};
+
+/**
+ * ResponseStatus
+ */
+export type ResponseStatus = 'no_response' | 'interested' | 'declined' | 'opted_out';
+
+/**
+ * SuppressRequest
+ */
+export type SuppressRequest = {
+    /**
+     * Email
+     */
+    email: string;
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
+/**
+ * WebsiteStatus
+ */
+export type WebsiteStatus = 'unknown' | 'no_website' | 'has_website';
+
+/**
+ * WorkflowStartResponse
+ */
+export type WorkflowStartResponse = {
+    /**
+     * Execution Id
+     */
+    execution_id: string;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Workflow
+     */
+    workflow: string;
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +289,184 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type ListLeadsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Offset
+         */
+        offset?: number;
+        /**
+         * Response Status
+         */
+        response_status?: ResponseStatus | null;
+        /**
+         * Email Status
+         */
+        email_status?: EmailStatus | null;
+    };
+    url: '/api/v1/leads';
+};
+
+export type ListLeadsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListLeadsError = ListLeadsErrors[keyof ListLeadsErrors];
+
+export type ListLeadsResponses = {
+    /**
+     * Successful Response
+     */
+    200: LeadListResponse;
+};
+
+export type ListLeadsResponse = ListLeadsResponses[keyof ListLeadsResponses];
+
+export type SuppressLeadData = {
+    body: SuppressRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/leads/suppress';
+};
+
+export type SuppressLeadErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SuppressLeadError = SuppressLeadErrors[keyof SuppressLeadErrors];
+
+export type SuppressLeadResponses = {
+    /**
+     * Response Suppress Lead
+     *
+     * Successful Response
+     */
+    200: {
+        [key: string]: number;
+    };
+};
+
+export type SuppressLeadResponse = SuppressLeadResponses[keyof SuppressLeadResponses];
+
+export type GetLeadData = {
+    body?: never;
+    path: {
+        /**
+         * Lead Id
+         */
+        lead_id: string;
+    };
+    query?: never;
+    url: '/api/v1/leads/{lead_id}';
+};
+
+export type GetLeadErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetLeadError = GetLeadErrors[keyof GetLeadErrors];
+
+export type GetLeadResponses = {
+    /**
+     * Successful Response
+     */
+    200: LeadRead;
+};
+
+export type GetLeadResponse = GetLeadResponses[keyof GetLeadResponses];
+
+export type UpdateLeadData = {
+    body: LeadUpdate;
+    path: {
+        /**
+         * Lead Id
+         */
+        lead_id: string;
+    };
+    query?: never;
+    url: '/api/v1/leads/{lead_id}';
+};
+
+export type UpdateLeadErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateLeadError = UpdateLeadErrors[keyof UpdateLeadErrors];
+
+export type UpdateLeadResponses = {
+    /**
+     * Successful Response
+     */
+    200: LeadRead;
+};
+
+export type UpdateLeadResponse = UpdateLeadResponses[keyof UpdateLeadResponses];
+
+export type StartGmailDraftsData = {
+    body: DraftInput;
+    path?: never;
+    query?: never;
+    url: '/api/v1/workflows/gmail-drafts';
+};
+
+export type StartGmailDraftsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type StartGmailDraftsError = StartGmailDraftsErrors[keyof StartGmailDraftsErrors];
+
+export type StartGmailDraftsResponses = {
+    /**
+     * Successful Response
+     */
+    200: WorkflowStartResponse;
+};
+
+export type StartGmailDraftsResponse = StartGmailDraftsResponses[keyof StartGmailDraftsResponses];
+
+export type StartLeadResearchData = {
+    body: ResearchInput;
+    path?: never;
+    query?: never;
+    url: '/api/v1/workflows/research';
+};
+
+export type StartLeadResearchErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type StartLeadResearchError = StartLeadResearchErrors[keyof StartLeadResearchErrors];
+
+export type StartLeadResearchResponses = {
+    /**
+     * Successful Response
+     */
+    200: WorkflowStartResponse;
+};
+
+export type StartLeadResearchResponse = StartLeadResearchResponses[keyof StartLeadResearchResponses];
